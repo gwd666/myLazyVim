@@ -12,6 +12,11 @@ return {
       "nvim-telescope/telescope.nvim",
     },
   },
+  ---- live-preview.nvim for live preview of html files in yr Browser
+  {
+    "brianhuster/live-preview.nvim",
+    cmd = "LivePreview",
+  },
   -- better whitespaces showing
   { "ntpeters/vim-better-whitespace" },
   -- ctrlspace for Tab management
