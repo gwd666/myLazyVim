@@ -88,6 +88,18 @@ return {
         ignore_blank_lines = true, -- ignore blank lines when sending visual select lines
       })
 
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = "iron",
+        callback = function(event)
+          vim.keymap.set("n", "<leader>rq", function()
+            local job = vim.b[event.buf].terminal_job_id
+            if job then
+              vim.api.nvim_chan_send(job, "\004")
+            end
+          end, { buffer = event.buf, desc = "Iron: exit this REPL" })
+        end,
+      })
+
       -- Keep the chooser on the command: config/keymaps.lua also maps <leader>rf
       -- to IronRepl later during startup.
       vim.api.nvim_create_user_command("IronRepl", function(opts)
@@ -122,7 +134,7 @@ return {
         end
 
         local ft = vim.bo[source].filetype
-        local options = { "codex" }
+        local options = {}
         -- Avoid indexing Iron's fallback metatable for unsupported filetypes.
         local definition = rawget(require("iron.config").repl_definition, ft)
         if not definition and require("iron.fts")[ft] then
@@ -135,6 +147,7 @@ return {
             table.insert(options, ft)
           end
         end
+        table.insert(options, "codex")
         vim.ui.select(options, {
           prompt = "Open Iron REPL:",
           format_item = function(ft)
