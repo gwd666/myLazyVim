@@ -40,15 +40,21 @@ return {
       { "▏", "FloatBorder" },
     }
 
-    vim.lsp.handlers["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, {
+    local hover = vim.lsp.buf.hover
+    local hover_opts = {
       border = border,
       max_width = 80,
       max_height = 20,
       relative = "cursor",
-    })
-    vim.lsp.handlers["textDocument/signatureHelp"] = vim.lsp.with(vim.lsp.handlers.signature_help, {
-      border = border,
-    })
+    }
+    vim.lsp.buf.hover = function(opts)
+      return hover(vim.tbl_deep_extend("force", {}, hover_opts, opts or {}))
+    end
+
+    local signature_help = vim.lsp.buf.signature_help
+    vim.lsp.buf.signature_help = function(opts)
+      return signature_help(vim.tbl_deep_extend("force", {}, { border = border }, opts or {}))
+    end
   end,
 
   opts = {

@@ -3,6 +3,10 @@
 -- in this case.
 vim.g.lazyvim_blink_main = false
 
+-- to switch to the emmy lua language server, set this variable to "emmylua_ls"
+-- i.e. uncomment the following line and restart neovim
+-- vim.g.lazyvim_lua_lsp = "emmylua_ls"
+
 vim.cmd("set scrolloff=2") -- number of lines to keep above/below cursor when scrolling
 
 -- adding this based on ocaml update infos
