@@ -18,13 +18,13 @@ return {
       })
     end,
   },
-  {
-    "zbirenbaum/copilot-cmp",
-    after = { "copilot.lua" },
-    config = function()
-      require("copilot_cmp").setup()
-    end,
-  },
+  -- {
+  --   "zbirenbaum/copilot-cmp",
+  --   after = { "copilot.lua" },
+  --   config = function()
+  --     require("copilot_cmp").setup()
+  --   end,
+  -- },
   -- add lspkind for VSCode like pictograms
   -- { "onsails/lspkind.nvim" },
   -- add iron.nvim TERM/REPL added seperate  iron.lua file to plugins folder
@@ -32,20 +32,28 @@ return {
   -- add send-to-term
   -- { "mtikekar/nvim-send-to-term" },
   -- add vim-ai
-  { "madox2/vim-ai" },
+  -- { "madox2/vim-ai" },
   -- add folke zen instaead of goyo
   { "folke/zen-mode.nvim" },
   -- add vim-devicons
   { "ryanoasis/vim-devicons" },
-  -- add Primeagens harpoon
-  { "ThePrimeagen/harpoon" },
   -- add web-devicons({ "nvim-tree/nvim-web-devicons", enabled = false })
   -- better whitespaces showing
   { "ntpeters/vim-better-whitespace" },
   -- add telekasten
-  { "renerocksai/telekasten.nvim", dependencies = "nvim-telescope/telescope.nvim" },
+  { "nvim-telekasten/telekasten.nvim", dependencies = { "nvim-telescope/telescope.nvim" } },
   -- adding calendar to telekasten.nvim
-  { "renerocksai/calendar-vim" },
+  {
+    "nvim-telekasten/calendar-vim",
+    after = "telekasten.nvim",
+  },
+  -- adding telescope-project.nvim (replacing project.nvim with it)
+  {
+    "nvim-telescope/telescope-project.nvim",
+    dependencies = {
+      "nvim-telescope/telescope.nvim",
+    },
+  },
   -- add catppuccin
   { "catppuccin/nvim", name = "catppuccin", priority = 1000 },
   -- change mason config
